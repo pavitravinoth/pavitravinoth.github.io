@@ -8,24 +8,39 @@ Personal portfolio site for Pavitra G, landscape horticulturist in Coimbatore.
 
 ```
 index.html          the whole site — markup, styles and scripts in one file
-cv.pdf              CV, linked from the "Download CV" button   (add this)
-images/             photos used on the page                    (add these)
+cv.pdf              CV, linked from the "Download CV" button
+images/             portrait, project covers, and project-N/ galleries
 assets/linkedin/    LinkedIn banner artwork, 1584x396
+projects/           one case study page per project card
+  project-1/ … project-5/index.html   the pages — check the lines marked CONFIRM
+  case.css, case.js                   shared styles and behaviour, no need to edit
 ```
+
+### Case study pages
+
+Each card in the Work section links to `projects/project-N/`. Every page has a
+cover photo, project facts, a numbers strip, scope and plants, four work items,
+a photo gallery with click-to-enlarge, and links to the previous/next project.
+All five pages hold real projects. Lines marked `CONFIRM` were written from the
+photos (her role, plant names) and should be checked.
+
+Photos for project N:
+
+| File | Used for |
+| --- | --- |
+| `images/project-N.jpg` | cover photo, and the card on the main page |
+| `images/project-N/01.jpg`, `02.jpg`, … | gallery (01 is shown large); 3, 6 or 9 photos fill the grid evenly |
+
+The plant, work-item and photo counts update themselves.
 
 ## Still to add
 
 | File | Used for |
 | --- | --- |
-| `cv.pdf` | the Download CV button in the hero |
-| `images/pavitra.jpg` | hero portrait (portrait crop, ~800x900) |
 | `images/about.jpg` | About section — optional. A planting-plan drawing shows until one is added; a real on-site photo would be stronger. |
-| `images/project-1.jpg` … `project-4.jpg` | project cards (landscape, ~1200x750) |
 
 Until a photo is added, its slot shows a labelled placeholder — nothing breaks.
 
-Project titles, descriptions and tags in the Work section are placeholders too.
-Edit them in `index.html` under `<!-- ================= WORK ================= -->`.
 
 ## Contact
 

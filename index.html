@@ -244,7 +244,18 @@ body.ready h1 .line span { transform: none; }
 .proj-body p { color: var(--muted); font-size: .96rem; margin: 0 0 16px; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .pills li { font-size: .78rem; font-weight: 600; font-family: var(--display); letter-spacing: .03em; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.proj { position: relative; }
+.more { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-family: var(--display); font-weight: 600; font-size: .92rem; color: var(--accent); }
+.more svg { width: 16px; height: 16px; transition: transform .25s; }
+.proj:hover .more svg { transform: translateX(4px); }
+.more::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .hint { margin-top: 30px; color: var(--muted); font-size: .92rem; }
+/* an odd card out spans the full row, photo beside text */
+@media (min-width: 981px) {
+  .projects .proj:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; }
+  .projects .proj:last-child:nth-child(odd) .shot { aspect-ratio: auto; min-height: 340px; }
+  .projects .proj:last-child:nth-child(odd) .proj-body { align-self: center; padding: 36px 40px; }
+}
 
 /* ============ TIMELINE ============ */
 .tl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px; }
@@ -260,6 +271,25 @@ body.ready h1 .line span { transform: none; }
 .tl h4 { font-family: var(--display); font-weight: 600; font-size: 1.03rem; margin: 0 0 5px; }
 .tl .org { color: var(--muted); font-size: .94rem; margin: 0 0 5px; }
 .tl .yr { font-family: var(--display); font-size: .82rem; font-weight: 600; letter-spacing: .05em; color: var(--accent); }
+
+/* ============ PROCESS ============ */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; position: relative; }
+.steps::before, .steps::after {
+  content: ""; position: absolute; top: 23px; left: 24px; right: calc((100% - 90px) / 4 - 24px); height: 1px; background: var(--line);
+}
+.steps::after { background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.22,1,.36,1) .3s; }
+.steps.in::after { transform: none; }
+.step { position: relative; z-index: 1; display: flex; flex-direction: column; }
+.step .num {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 24px;
+  background: var(--bg-2); border: 1px solid var(--accent); color: var(--accent);
+  font-family: var(--display); font-weight: 600; font-size: .95rem; transition: background .3s, color .3s;
+}
+.step:hover .num { background: var(--accent); color: var(--accent-ink); }
+.step h3 { font-family: var(--display); font-weight: 600; font-size: 1.18rem; margin: 0 0 10px; }
+.step p { color: var(--muted); font-size: .96rem; margin: 0 0 18px; }
+.step .out { margin-top: auto; display: flex; gap: 8px; align-items: baseline; padding-top: 14px; border-top: 1px dashed var(--line); font-size: .88rem; }
+.step .out small { font-family: var(--display); font-weight: 600; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); flex: none; }
 
 /* ============ CONTACT ============ */
 .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; }
@@ -296,6 +326,11 @@ footer small { color: var(--muted); }
   .chip-1 { left: -8px; } .chip-2 { right: -6px; }
   .grid-3, .skillset, .projects, .tl { grid-template-columns: 1fr; }
   .tl { gap: 44px; }
+  .steps { grid-template-columns: 1fr; gap: 34px; max-width: 640px; }
+  .steps::before, .steps::after { top: 24px; bottom: 24px; left: 24px; right: auto; width: 1px; height: auto; }
+  .steps::after { transform: scaleY(0); transform-origin: top; }
+  .step { padding-left: 74px; }
+  .step .num { position: absolute; left: 0; top: -6px; margin: 0; }
   section { padding: 80px 0; }
   .hero { min-height: auto; padding-bottom: 56px; }
   .scroll-hint { display: none; }
@@ -337,6 +372,7 @@ footer small { color: var(--muted); }
       <li><a href="#expertise">Expertise</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#journey">Journey</a></li>
+      <li><a href="#process">Process</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="tools">
@@ -567,60 +603,76 @@ footer small { color: var(--muted); }
     <div class="wrap">
       <p class="eyebrow rv">Portfolio</p>
       <h2 class="rv" style="--d:80ms">Selected projects</h2>
-      <p class="lede rv" style="--d:140ms">A few gardens from design through to planting and aftercare.</p>
+      <p class="lede rv" style="--d:140ms">Five recent projects across Coimbatore, Tiruppur, Palani and Pollachi. Open any card for the full case study.</p>
 
       <div class="projects">
 
         <article class="proj rv">
           <div class="shot">
             <div class="ph-plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m4 18 5-5 3.5 3L16 13l4 4"/></svg>Add a photo<br><small>images/project-1.jpg</small></div>
-            <img src="images/project-1.jpg" alt="" onerror="this.remove()">
+            <img src="images/project-1.jpg" alt="Planted border at ULOKA Sukriti Premium Villas" onerror="this.remove()">
           </div>
           <div class="proj-body">
-            <h3>Project name</h3>
-            <p>One or two lines: the site, what the client wanted, and what you designed and planted.</p>
-            <ul class="pills"><li>Residential</li><li>Planting plan</li><li>Irrigation</li></ul>
+            <h3>ULOKA Sukriti Premium Villas</h3>
+            <p>Planter beds, boundary-wall screening and drip irrigation for a 19-villa gated community in Tiruppur.</p>
+            <ul class="pills"><li>Villa community</li><li>Planting</li><li>Drip irrigation</li></ul>
+            <a class="more" href="projects/project-1/">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="proj rv" style="--d:110ms">
           <div class="shot">
             <div class="ph-plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m4 18 5-5 3.5 3L16 13l4 4"/></svg>Add a photo<br><small>images/project-2.jpg</small></div>
-            <img src="images/project-2.jpg" alt="" onerror="this.remove()">
+            <img src="images/project-2.jpg" alt="Lawn mound with cloud-pruned ficus at Santhosh Residence" onerror="this.remove()">
           </div>
           <div class="proj-body">
-            <h3>Project name</h3>
-            <p>One or two lines: the site, what the client wanted, and what you designed and planted.</p>
-            <ul class="pills"><li>Commercial</li><li>AutoCAD layout</li><li>Native species</li></ul>
+            <h3>Santhosh Residence, Palani</h3>
+            <p>Shaped lawn mounds, cloud-pruned ficus and a stepping-stone path through gravel for a family home.</p>
+            <ul class="pills"><li>Residential</li><li>Mounding &amp; lawn</li><li>Stepping-stone path</li></ul>
+            <a class="more" href="projects/project-2/">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="proj rv" style="--d:60ms">
           <div class="shot">
             <div class="ph-plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m4 18 5-5 3.5 3L16 13l4 4"/></svg>Add a photo<br><small>images/project-3.jpg</small></div>
-            <img src="images/project-3.jpg" alt="" onerror="this.remove()">
+            <img src="images/project-3.jpg" alt="Bougainvillea standard on the lawn at Radhika Residence" onerror="this.remove()">
           </div>
           <div class="proj-body">
-            <h3>Project name</h3>
-            <p>One or two lines: the site, what the client wanted, and what you designed and planted.</p>
-            <ul class="pills"><li>Terrace garden</li><li>Container planting</li></ul>
+            <h3>Radhika Residence, Pollachi</h3>
+            <p>Layered garden borders and a flowering lawn edge outside, and plants chosen for every room inside.</p>
+            <ul class="pills"><li>Residential</li><li>Garden borders</li><li>Indoor plants</li></ul>
+            <a class="more" href="projects/project-3/">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </article>
 
         <article class="proj rv" style="--d:170ms">
           <div class="shot">
             <div class="ph-plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m4 18 5-5 3.5 3L16 13l4 4"/></svg>Add a photo<br><small>images/project-4.jpg</small></div>
-            <img src="images/project-4.jpg" alt="" onerror="this.remove()">
+            <img src="images/project-4.jpg" alt="Cascading balcony planters at Arun Deekshitha Residency" onerror="this.remove()">
           </div>
           <div class="proj-body">
-            <h3>Project name</h3>
-            <p>One or two lines: the site, what the client wanted, and what you designed and planted.</p>
-            <ul class="pills"><li>Landscape revamp</li><li>Organic care</li></ul>
+            <h3>Arun Deekshitha Residency, Vadavalli</h3>
+            <p>Planting on every level: front garden, cascading balcony planters, a stone-walled courtyard and a bougainvillea terrace.</p>
+            <ul class="pills"><li>Residential</li><li>Balcony &amp; terrace</li><li>Courtyard planting</li></ul>
+            <a class="more" href="projects/project-4/">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="proj rv" style="--d:60ms">
+          <div class="shot">
+            <div class="ph-plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m4 18 5-5 3.5 3L16 13l4 4"/></svg>Add a photo<br><small>images/project-5.jpg</small></div>
+            <img src="images/project-5.jpg" alt="Event lawns with lit walkways in front of the stage at Srinath Mahal" onerror="this.remove()">
+          </div>
+          <div class="proj-body">
+            <h3>Srinath Mahal, Coimbatore</h3>
+            <p>Open event lawns, lit walkways and a planted boundary wall for a venue in Coimbatore.</p>
+            <ul class="pills"><li>Event venue</li><li>Lawn</li><li>Boundary planting</li></ul>
+            <a class="more" href="projects/project-5/">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </article>
 
       </div>
-      <p class="hint rv">Project names, photos and descriptions are placeholders — swap in real work with the client's or Tamara Garden Centre's permission.</p>
     </div>
   </section>
 
@@ -687,8 +739,44 @@ footer small { color: var(--muted); }
     </div>
   </section>
 
+  <!-- ================= PROCESS ================= -->
+  <section id="process" style="background: var(--bg-2);">
+    <div class="wrap">
+      <p class="eyebrow rv">How I work</p>
+      <h2 class="rv" style="--d:80ms">From site visit<br>to a garden that lasts</h2>
+      <p class="lede rv" style="--d:140ms">Every project runs through the same four steps, so the client knows what comes next and what they get at each stage.</p>
+
+      <ol class="steps rv">
+        <li class="step rv" style="--d:120ms">
+          <span class="num">01</span>
+          <h3>Read the site</h3>
+          <p>Visit and measure. Note sun and shade, soil, drainage, water supply and how the space will actually be used.</p>
+          <div class="out"><small>You get</small><span>Site notes &amp; photos</span></div>
+        </li>
+        <li class="step rv" style="--d:220ms">
+          <span class="num">02</span>
+          <h3>Design the planting</h3>
+          <p>Draw the layout in AutoCAD and choose plants that suit the climate, the soil and the budget, with an irrigation plan.</p>
+          <div class="out"><small>You get</small><span>Planting plan &amp; plant list</span></div>
+        </li>
+        <li class="step rv" style="--d:320ms">
+          <span class="num">03</span>
+          <h3>Plant &amp; supervise</h3>
+          <p>Source healthy stock, then supervise planting and irrigation on site so the plan is built the way it was drawn.</p>
+          <div class="out"><small>You get</small><span>An installed garden</span></div>
+        </li>
+        <li class="step rv" style="--d:420ms">
+          <span class="num">04</span>
+          <h3>Care &amp; hand over</h3>
+          <p>Set the care schedule and organic pest and disease plan, and train the team who will look after it.</p>
+          <div class="out"><small>You get</small><span>Care schedule &amp; training</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <!-- ================= CONTACT ================= -->
-  <section id="contact" style="background: var(--bg-2);">
+  <section id="contact">
     <div class="wrap">
       <p class="eyebrow rv">Contact</p>
       <h2 class="rv" style="--d:80ms">Open to landscape<br>&amp; horticulture roles</h2>
